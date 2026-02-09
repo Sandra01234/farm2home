@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+  <h2 class="text-center mb-4 text-success fw-bold">🌿 Exclusive Offers</h2>
+  <div class="row gy-4 gx-4 justify-content-center">
+    {% for offer in offers %}
+      <div class="col-md-4 col-sm-6">
+        <div class="card h-100 shadow-sm rounded-4 overflow-hidden">
+          
+          {% if offer.image %}
+            <img src="{{ offer.image.url }}" class="card-img-top" style="height:230px;object-fit:cover;" alt="{{ offer.title }}">
+          {% else %}
+            <img src="{% static 'images/default_offer.jpg' %}" class="card-img-top" style="height:230px;object-fit:cover;" alt="{{ offer.title }}">
+          {% endif %}
+
+          <div class="card-body d-flex flex-column text-center">
+            <h5 class="card-title text-success">{{ offer.title }}</h5>
+            <p class="text-muted small mb-2">{{ offer.description }}</p>
+
+            {% if offer.product %}
+              <p class="mb-1">
+                <strong>Now: ₹{{ offer.discounted_price|floatformat:2 }}</strong>
+                <span class="text-muted ms-2"><del>₹{{ offer.product.price|floatformat:2 }}</del></span>
+              </p>
+
+              <div class="mt-auto d-flex justify-content-center gap-2 flex-wrap">
+                <form method="post" action="{% url 'add_to_cart' offer.product.id %}">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-success btn-sm">🛒 Add to Cart</button>
+                </form>
+
+                <form method="post" action="{% url 'buy_now' offer.product.id %}">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-primary btn-sm">💳 Buy Now</button>
+                </form>
+
+                <a href="{% url 'add_review' offer.product.id %}" class="btn btn-warning btn-sm">⭐️ Review</a>
+              </div>
+            {% else %}
+              <p class="text-muted mt-3">✨ General offer available! No specific product linked.</p>
+            {% endif %}
+
+            <div class="mt-3">
+              <a href="{% url 'view_profile_by_id' offer.seller.id %}" class="text-decoration-none">👨‍🌾 View Seller Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-center text-muted">No offers available now.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

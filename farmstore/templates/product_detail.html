@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+
+
+    <div class="row">
+        <div class="col-md-6">
+            <img src="{{ product.image.url }}" class="img-fluid rounded" alt="{{ product.name }}">
+        </div>
+        <div class="col-md-6">
+            <h2>{{ product.name }}</h2>
+            <p>{{ product.description }}</p>
+            <h4 class="text-success">₹{{ product.price }}</h4>
+            <form method="post" action="{% url 'add_to_cart' product.id %}">
+                {% csrf_token %}
+                <div class="input-group mb-3" style="max-width:200px;">
+                    <input type="number" name="quantity" value="1" min="1" class="form-control">
+                    <button type="submit" class="btn btn-success">Add to Cart</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <hr class="my-4">
+
+<h3>Reviews</h3>
+{% if reviews %}
+    {% for review in reviews %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">
+                    {{ review.reviewer }} – ⭐️ {{ review.rating }}
+                </h6>
+                <p class="card-text">{{ review.comment }}</p>
+
+                {% if request.user == review.reviewer %}
+                    <div class="d-flex">
+                        <a href="{% url 'edit_review' review.id %}" 
+                           class="btn btn-sm btn-outline-primary me-2">
+                           ✏️ Edit
+                        </a>
+                        <a href="{% url 'delete_review' review.id %}" 
+                           class="btn btn-sm btn-outline-danger">
+                           🗑 Delete
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No reviews yet. Be the first to review!</p>
+{% endif %}
+
+<hr class="my-4">
+
+<h3>Add Your Review</h3>
+{% if can_review %}
+    <form method="post" action="{% url 'add_review' product.id %}">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="rating" class="form-label">Rating</label>
+            <select name="rating" id="rating" class="form-select" style="max-width:200px;">
+                <option value="5">⭐️ 5</option>
+                <option value="4">⭐️ 4</option>
+                <option value="3">⭐️ 3</option>
+                <option value="2">⭐️ 2</option>
+                <option value="1">⭐️ 1</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="comment" class="form-label">Comment</label>
+            <textarea name="comment" id="comment" rows="3" class="form-control" style="max-width:500px;" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit Review</button>
+    </form>
+{% else %}
+    <p class="text-muted">You must purchase this product to leave a review.</p>
+{% endif %}
+
+<hr class="my-4">
+
+{% endblock %}

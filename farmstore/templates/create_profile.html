@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Create Your Profile</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Profile Picture</label>
+            {{ form.image }}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Farmer Name</label>
+            {{ form.farmer_name }}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Farm Name</label>
+            {{ form.farm_name }}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Location</label>
+            {{ form.location }}
+        </div>
+        <div class="form-check mb-3">
+            {{ form.organic_certified }}
+            <label class="form-check-label">Organic Certified</label>
+        </div>
+        <button type="submit" class="btn btn-success">Save Profile</button>
+    </form>
+</div>
+{% endblock %}

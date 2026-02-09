@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md-6"> 
+      {% if product.image %}
+        <img src="{{ product.image.url }}" class="img-fluid rounded" alt="{{ product.name }}">
+      {% else %}
+        <img src="{% static 'images/default.jpg' %}" class="img-fluid rounded" alt="No image available">
+      {% endif %}
+    </div>
+    <div class="col-md-6">
+      <h2>{{ product.name }}</h2>
+      <p class="text-muted">Sold by: {{ product.farmer.profile.farm_name }}</p>
+      <p>{{ product.description }}</p>
+      <h4>Price: ₹{{ product.price }}</h4>
+      <p><strong>Available Stock:</strong> {{ product.quantity }}</p>
+
+      <form method="post" action="{% url 'add_to_cart' product.id %}">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="quantity">Quantity:</label>
+          <input type="number" id="quantity" name="quantity" min="1" max="{{ product.quantity }}" value="1" class="form-control w-50">
+        </div>
+        <button type="submit" class="btn btn-success btn-lg mt-3">Add to Cart</button>
+      </form>
+
+      <a href="{% url 'home' %}" class="btn btn-secondary mt-4">Back to Products</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

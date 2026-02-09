@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="container mt-5">
+    <h2>Your Cart</h2>
+    <form method="post" action="{% url 'place_order' %}">
+        {% csrf_token %}
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Select</th>
+                    <th>Image</th>
+                    <th>Product</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td>
+                        <input type="checkbox" class="select-item" name="selected_items" value="{{ item.id }}">
+                    </td>
+                    <td>
+                        {% if item.product.image %}
+                            <img src="{{ item.product.image.url }}" width="80" height="80" style="object-fit: cover;" alt="{{ item.product.name }}">
+                        {% else %}
+                            <img src="{% static 'images/no-image.jpg' %}" width="80" height="80" style="object-fit: cover;" alt="No image">
+                        {% endif %}
+                    </td>
+                    <td>{{ item.product.name }}</td>
+                    <td>{{ item.product.price }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="text-end">
+            <button type="submit" class="btn btn-success">Proceed to Checkout</button>
+        </div>
+    </form>
+</div>
+
+<script>
+
+const form = document.querySelector('form');
+form.addEventListener('submit', function(e) {
+    const anyChecked = document.querySelectorAll('.select-item:checked').length > 0;
+    if (!anyChecked) {
+        e.preventDefault();
+        alert('Please select at least one product to proceed.');
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Return Order #{{ order.id }}</h2>
+
+    <div class="card p-4 shadow">
+        <p><strong>Order ID:</strong> {{ order.id }}</p>
+        <p><strong>Product Total:</strong> ₹{{ order.total_price }}</p>
+        <p><strong>Payment Method:</strong> {{ order.payment_method }}</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="id_return_reason" class="form-label">Return Reason</label>
+                {{ form.return_reason }}
+            </div>
+
+
+            <div class="mb-3">
+                <label for="refund-method" class="form-label">Refund Method</label>
+                <select id="refund-method" name="refund_method" class="form-control" required>
+                    <option value="">--Select Refund Method--</option>
+                    <option value="Original">Original Payment Method</option>
+                    <option value="Wallet">Wallet Refund</option>
+                    <option value="Bank">Bank Transfer</option>
+                </select>
+            </div>
+
+
+            <div id="wallet-details" style="display:none;" class="border rounded p-3 mt-2">
+                <div class="mb-2">
+                    <label for="wallet_number" class="form-label">Wallet Number</label>
+                    <input type="text" maxlength="12" class="form-control" id="wallet_number" name="wallet_number" maxlength="20" placeholder="Enter Wallet Number">
+                </div>
+            </div>
+
+            
+
+            <div id="bank-details" style="display:none;" class="border rounded p-3 mt-2">
+                <div class="mb-2">
+                    <label for="account_number" class="form-label">Account Number</label>
+                    <input type="text" maxlength="12"  class="form-control" id="account_number" name="account_number" maxlength="20" placeholder="Enter Account Number">
+                </div>
+                <div class="mb-2">
+                    <label for="ifsc_code"  class="form-label">IFSC Code</label>
+                    <input type="text"   maxlength="11" class="form-control" id="ifsc_code" name="ifsc_code" maxlength="15" placeholder="Enter IFSC Code">
+                </div>
+            </div>
+            
+
+
+            <button type="submit" class="btn btn-warning mt-3">Submit Return Request</button>
+        </form>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const refundSelect = document.getElementById('refund-method');
+    const walletDetails = document.getElementById('wallet-details');
+    const bankDetails = document.getElementById('bank-details');
+
+    refundSelect.addEventListener('change', function() {
+        walletDetails.style.display = (this.value === 'Wallet') ? 'block' : 'none';
+        bankDetails.style.display = (this.value === 'Bank') ? 'block' : 'none';
+    });
+});
+</script>
+{% endblock %}

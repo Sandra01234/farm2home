@@ -1,0 +1,239 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-primary">Place Your Order</h2>
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="">
+        {% csrf_token %}
+        <table class="table table-bordered table-hover mt-3">
+            <thead class="table-light">
+                <tr>
+                    <th>Image</th>
+                    <th>Product</th>
+                    <th>Price (₹)</th>
+                    <th>Quantity</th>
+                    <th>Total (₹)</th>
+                    <th>Available</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td>
+                        {% if item.product.image %}
+                            <img src="{{ item.product.image.url }}" width="70" height="70" style="object-fit: cover; border-radius:5px;">
+                        {% else %}
+                            <img src="{% static 'images/no-image.jpg' %}" width="70" height="70" style="border-radius:5px;">
+                        {% endif %}
+                    </td>
+                    <td>{{ item.product.name }}</td>
+                    <td>₹{{ item.product.price }}</td>
+                    <td>
+                        <input type="number" name="quantity_{{ forloop.counter }}" value="{{ item.quantity }}"
+                               min="1" max="{{ item.product.quantity }}"
+                               class="form-control quantity-input"
+                               data-price="{{ item.product.price }}">
+                    </td>
+                    <td class="item-total">{{ item.total_price|floatformat:2 }}</td>
+                    <td>{{ item.product.quantity }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Customer Details -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <label>Full Name</label>
+                <input type="text" name="name" class="form-control" placeholder="Enter full name" required>
+            </div>
+            <div class="col-md-4">
+                <label>Phone</label>
+                <input type="text" name="phone" class="form-control" placeholder="Enter phone number" required>
+            </div>
+            <div class="col-md-4">
+                <label>Address</label>
+                <textarea name="address" class="form-control" rows="1" placeholder="Enter delivery address" required></textarea>
+            </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="mb-4">
+            <label for="payment-method" class="form-label fw-bold">Payment Method</label>
+            <select id="payment-method" name="payment_method" class="form-control" required>
+                <option value="">-- Select Payment Method --</option>
+                <option value="COD">Cash on Delivery</option>
+                <option value="Card">Card</option>
+                <option value="UPI">UPI</option>
+                <option value="NetBanking">NetBanking</option>
+                <option value="Wallet">Wallet</option>
+            </select>
+        </div>
+
+        <!-- Card Details -->
+        <div id="card-details" class="p-3 mb-3 border rounded shadow-sm" style="display: none; background-color:#f8f9fa;">
+            <h5 class="text-secondary mb-3">Card Payment</h5>
+            <div class="mb-3">
+                <label>Card Number</label>
+                <input type="text" name="card_number" maxlength="16" pattern="\d{16}" placeholder="Enter 16-digit card number" class="form-control">
+            </div>
+            <div class="mb-3 row g-2">
+                <div class="col">
+                    <label>Expiry Date</label>
+                    <input type="month" name="expiry_date" class="form-control">
+                </div>
+                <div class="col">
+                    <label>CVV</label>
+                    <input type="password" name="cvv" maxlength="3" class="form-control">
+                </div>
+            </div>
+        </div>
+
+        <!-- Net Banking Details -->
+        <div id="netbanking-details" class="p-3 mb-3 border rounded shadow-sm" style="display:none; background-color:#f0f9ff;">
+            <h5 class="text-primary mb-3">Net Banking</h5>
+            <div class="mb-2">
+                <label>Select Bank</label>
+                <select class="form-control" id="bank" name="bank">
+                    <option value="">--Choose Bank--</option>
+                    <option value="HDFC">HDFC Bank</option>
+                    <option value="SBI">State Bank of India</option>
+                    <option value="ICICI">ICICI Bank</option>
+                    <option value="AXIS">Axis Bank</option>
+                </select>
+            </div>
+            <div class="mb-2">
+                <label>Account Number</label>
+                <input type="text" name="bank_account" maxlength="12" class="form-control" placeholder="Enter account number">
+            </div>
+            <div class="mb-2">
+                <label>IFSC Code</label>
+                <input type="text" name="ifsc" maxlength="11" class="form-control" placeholder="Enter IFSC code">
+            </div>
+            <div class="mb-2">
+                <label>Remark (Optional)</label>
+                <input type="text" name="netbanking_remark" class="form-control" placeholder="Any note for this payment">
+            </div>
+        </div>
+
+        <!-- UPI Details -->
+        <div id="upi-details" class="p-3 mb-3 border rounded shadow-sm" style="display:none; background-color:#fff3cd;">
+            <h5 class="text-warning mb-3">UPI Payment</h5>
+            <div class="mb-2">
+                <label>UPI ID</label>
+                <input type="text" class="form-control" id="upi_id" name="upi_id" placeholder="example@upi">
+            </div>
+            <div class="mb-2">
+                <label>Transaction ID</label>
+                <input type="text" name="upi_txn" maxlength="10" class="form-control" placeholder="Enter transaction ID">
+            </div>
+            <div class="mb-2">
+                <label>Remark (Optional)</label>
+                <input type="text" name="upi_remark" class="form-control" placeholder="Any note for this payment">
+            </div>
+        </div>
+
+        <!-- Wallet Details -->
+        <div id="wallet-details" class="p-3 mb-3 border rounded shadow-sm" style="display:none; background-color:#e2f7e1;">
+            <h5 class="text-success mb-3">Wallet Payment</h5>
+            <div class="mb-2">
+                <label>Choose Wallet</label>
+                <select class="form-control" id="wallet_type" name="wallet_type">
+                    <option value="">--Choose Wallet--</option>
+                    <option value="Paytm">Paytm</option>
+                    <option value="PhonePe">PhonePe</option>
+                    <option value="AmazonPay">Amazon Pay</option>
+                </select>
+            </div>
+            <div class="mb-2">
+                <label>Wallet Number</label>
+                <input type="text" name="wallet_number" maxlength="12" class="form-control" placeholder="Enter wallet number">
+            </div>
+            <div class="mb-2">
+                <label>Remark (Optional)</label>
+                <input type="text" name="wallet_remark" class="form-control" placeholder="Any note for this payment">
+            </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="border p-3 mb-3 rounded shadow-sm">
+            <h5>Order Summary</h5>
+            <p>Products Total: ₹<span id="summary-products-total">{{ total_price|floatformat:2 }}</span></p>
+            <p>Delivery Fee: ₹<span id="summary-delivery-fee">{% if delivery_fee %}{{ delivery_fee|floatformat:2 }}{% else %}0.00{% endif %}</span></p>
+            <p><strong>Grand Total: ₹<span id="summary-grand-total">{{ total_price|floatformat:2 }}</span></strong></p>
+        </div>
+
+        <button type="submit" class="btn btn-success mt-4 w-100">Confirm Order</button>
+    </form>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const paymentSelect = document.getElementById('payment-method');
+    const productsTotalElement = document.getElementById('summary-products-total');
+    const deliveryFeeElement = document.getElementById('summary-delivery-fee');
+    const grandTotalElement = document.getElementById('summary-grand-total');
+
+    function updateTotals() {
+        let productsTotal = 0;
+
+        document.querySelectorAll('tbody tr').forEach(row => {
+            const qtyInput = row.querySelector('.quantity-input');
+            let qty = parseInt(qtyInput.value);
+            const maxQty = parseInt(qtyInput.max);
+            if (qty > maxQty) qty = maxQty;
+            qtyInput.value = qty;
+
+            const price = parseFloat(qtyInput.dataset.price);
+            const total = price * qty;
+            row.querySelector('.item-total').innerText = total.toFixed(2);
+            productsTotal += total;
+        });
+
+        // Calculate delivery fee
+        let deliveryFee = 0;
+        if (paymentSelect.value === 'COD' && productsTotal <= 500) {
+            deliveryFee = 40;
+        }
+
+        productsTotalElement.innerText = productsTotal.toFixed(2);
+        deliveryFeeElement.innerText = deliveryFee.toFixed(2);
+        grandTotalElement.innerText = (productsTotal + deliveryFee).toFixed(2);
+    }
+
+    // Show/hide payment details
+    function togglePaymentDetails() {
+        const method = paymentSelect.value;
+        document.getElementById('card-details').style.display = "none";
+        document.getElementById('upi-details').style.display = "none";
+        document.getElementById('netbanking-details').style.display = "none";
+        document.getElementById('wallet-details').style.display = "none";
+
+        if (method === "Card") document.getElementById('card-details').style.display = "block";
+        else if (method === "UPI") document.getElementById('upi-details').style.display = "block";
+        else if (method === "NetBanking") document.getElementById('netbanking-details').style.display = "block";
+        else if (method === "Wallet") document.getElementById('wallet-details').style.display = "block";
+    }
+
+    // Attach events
+    document.querySelectorAll('.quantity-input').forEach(input => {
+        input.addEventListener('input', updateTotals);
+    });
+
+    paymentSelect.addEventListener('change', function () {
+        updateTotals();
+        togglePaymentDetails();
+    });
+
+    // Initialize
+    updateTotals();
+    togglePaymentDetails();
+});
+</script>
+
+{% endblock %}

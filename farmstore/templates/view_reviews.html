@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h2>Reviews for "{{ product.name }}"</h2>
+
+    {% if reviews %}
+        <ul class="list-group mb-3">
+            {% for review in reviews %}
+            <li class="list-group-item">
+                <strong>{{ review.reviewer.username }}</strong>
+                <span class="float-end">Rating: {{ review.rating }}/5</span>
+                <p>{{ review.comment }}</p>
+                <small class="text-muted">{{ review.created_at|date:"M d, Y H:i" }}</small>
+
+                {% if review.reviewer == user %}
+
+                <form method="POST" action="{% url 'delete_review' review.id %}" class="mt-2">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No reviews yet.</p>
+    {% endif %}
+
+    <h3>Add Your Review</h3>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">Submit Review</button>
+    </form>
+
+</div>
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+
+<!-- Banner Section -->
+<section class="banner-section position-relative text-white">
+  <img src="{% static 'images/bann.jpg' %}" class="w-100 banner-img" alt="Farm2Home Banner">
+
+  <!-- Overlay -->
+  <div class="banner-overlay position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-between p-5"
+       style="background: rgba(255, 255, 255, 0.3);">
+
+    <!-- Top Text -->
+    <div>
+      <h4 class="fw-normal" style="color: green;">Fruits • Vegetables • Juices • Salads & More</h4>
+    </div>
+
+    <!-- Bottom Group: Buttons + Website/Phone + QR -->
+    <div>
+      <!-- Buttons -->
+      
+
+      <!-- Bottom Info -->
+      <div class="d-flex justify-content-between align-items-end w-100">
+        
+        <!-- Left: QR Code -->
+        <img src="{% static 'images/qr_code.png' %}" alt="QR Code" style="width:90px; height:90px;">
+
+        <!-- Center: Website & Phone -->
+        <div class="text-center text-dark">
+          <div class="text-center mb-3">
+             <a href="{% url 'product_list' %}" class="banner-btn shop-btn me-2">Shop Now</a>
+             <a href="{% url 'offer_page' %}" class="banner-btn offer-btn">See Offers</a>
+          </div>
+          
+          <p class="mb-1"><strong>Website:</strong> 
+            <a href="http://127.0.0.1:8000" class="btn btn-sucess">farm2home.com</a>
+          </p>
+          <p class="mb-0"><strong>Phone:</strong> +91 9876543210</p>
+        </div>
+
+        <!-- Right: Empty space for balance -->
+        <div style="width:90px;"></div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Categories -->
+<div class="container">
+       <h2 class="text-center mt-5 mb-4">Shop by Category</h2>
+       <div class="row text-center justify-content-center mb-4">
+         {% for cat in categories %}
+            <div class="col-6 col-sm-4 col-md-2 mb-4">
+               <div class="d-flex flex-column align-items-center">
+                 <a href="{% url 'category_products' category=cat.name %}" class="d-block rounded-circle overflow-hidden shadow" style="width: 100px; height: 100px;">
+                   <img src="{% static 'images/' %}{{ cat.name|lower }}.jpg" alt="{{ cat.name }}" style="width: 100%; height: 100%; object-fit: cover;">
+                 </a>
+                 <div class="mt-2"><strong>{{ cat.name }}</strong></div>
+               </div>
+            </div>
+         {% empty %}
+           <p class="text-center">No categories available.</p>
+         {% endfor %}
+       </div>
+</div>
+
+<!-- Products Section -->
+<div class="container my-5">
+  <h2 class="text-center mb-4">Available Products</h2>
+  <div class="row">
+    {% for product in products %}
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          {% if product.image %}
+            <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+          {% else %}
+            <img src="{% static 'images/default.jpg' %}" class="card-img-top" alt="No image">
+          {% endif %}
+          <div class="card-body text-center">
+            <h5 class="card-title">{{ product.name }}</h5>
+            <p class="card-text">₹{{ product.price }}</p>
+            <form method="post" action="{% url 'add_to_cart' product.id %}">
+              {% csrf_token %}
+              <input type="hidden" name="quantity" value="1">
+              <button type="submit" class="btn btn-success">Add to Cart</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-center">No products available.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Reviews Section -->
+<div class="container my-5">
+  <h2 class="text-center mb-4">Customer Reviews</h2>
+  <div class="row">
+    {% for review in reviews %}
+      <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">{{ review.user.username }}</h5>
+            <p class="card-text">{{ review.comment }}</p>
+            <div>
+              {% for i in "12345"|make_list %}
+                {% if forloop.counter <= review.rating %}
+                  <span style="color: gold;">&#9733;</span>
+                {% else %}
+                  <span style="color: lightgray;">&#9734;</span>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-center">No reviews available yet.</p>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

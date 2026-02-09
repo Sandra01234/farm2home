@@ -1,0 +1,213 @@
+.nav-link-white {
+    color: #ffffff !important;
+}
+.nav-link-white:hover {
+    color: #f0f0f0 !important; 
+}
+
+.navbar {
+    height: 50px; /* adjust this number for overall thinness */
+    min-height: 50px;
+}
+
+.navbar .navbar-brand,
+.navbar .navbar-nav .nav-link,
+.navbar .form-control,
+.navbar .btn {
+    line-height: 50px; /* match the navbar height */
+}
+
+/* Adjust logo to fit nicely */
+.navbar-brand img {
+    height: 35px;
+    width: 35px;
+}
+
+/* Modern Navbar Search Bar */
+.navbar .input-group {
+    width: 200px;               /* suitable width for navbar */
+}
+
+.navbar .input-group .form-control {
+    height: 34px;               /* thin height */
+    padding: 0 12px;
+    border-radius: 50px;        /* fully rounded */
+    border: 1px solid #ddd;     /* light border */
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.1); /* subtle inner shadow */
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.navbar .input-group .form-control::placeholder {
+    color: #aaa;
+    font-style: italic;
+}
+
+.navbar .input-group .form-control:focus {
+    outline: none;
+    border-color: #fc8327;       /* matches your navbar color */
+    box-shadow: 0 0 5px rgba(252,131,39,0.5);
+}
+
+.navbar .input-group .btn {
+    height: 34px;                /* same as input */
+    padding: 0 12px;
+    border-radius: 50px;
+    background-color: #fc8327;   /* match navbar color */
+    color: #fff;
+    border: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.navbar .input-group .btn:hover {
+    background-color: #e6731e;
+}
+
+/* Style the search input */
+.navbar .input-group input.form-control {
+    height: 36px;                   /* thin, aligned with NowBar */
+    border-radius: 50px 0 0 50px;  /* rounded left side */
+    padding-left: 12px;
+    padding-right: 12px;
+    border: none;
+    background-color: #fff;         /* white background for text input */
+    color: #333;                    /* dark text for contrast */
+}
+
+/* Style the search button with icon */
+.navbar .input-group .btn {
+    height: 36px;                    /* same as input */
+    display: flex;
+    align-items: center;             /* vertical center */
+    justify-content: center;         /* horizontal center */
+    border-radius: 0 50px 50px 0;   /* rounded right side */
+    padding: 0 12px;
+    background-color: #f1f7f3ff;       /* nice green, stands out */
+    color: #fff;                     /* white icon for contrast */
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.navbar .input-group .btn:hover {
+    background-color: #333633ff;      /* slightly darker on hover */
+}
+
+.banner-section {
+  height: 80vh;
+  overflow: hidden;
+}
+
+.banner-img {
+  object-fit: cover;
+  height: 100%;
+}
+
+.banner-overlay {
+  background-size: cover;
+  background-position: center;
+}
+
+/* Categories inside banner */
+.category-btn {
+  display: inline-block;
+  background: rgba(255,255,255,0.2);
+  color: white;
+  padding: 8px 15px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.category-btn:hover {
+  background: rgba(255,255,255,0.5);
+  transform: scale(1.05);
+}
+
+/* Simple animations */
+@keyframes fadeInDown {
+  0% { opacity: 0; transform: translateY(-50px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(50px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Optional: subtle zoom on banner image */
+.banner-section:hover .banner-img {
+  transform: scale(1.05);
+}
+/* Modern Small Banner Buttons */
+.banner-btn {
+    display: inline-block;
+    padding: 8px 18px;       /* smaller height and width */
+    font-size: 1rem;         /* slightly smaller text */
+    font-weight: 700;        /* bold text for professional look */
+    text-transform: uppercase;
+    text-decoration: none;   /* remove link style */
+    border-radius: 8px;      /* subtle rounded rectangle */
+    box-shadow: 1px 3px 6px rgba(0,0,0,0.2); /* subtle shadow */
+    transition: all 0.25s ease-in-out;
+    cursor: pointer;
+}
+
+/* Shop Now Button */
+.banner-btn.shop-btn {
+    background-color: #2e8b57;
+    color: #fff;
+    border: 2px solid #25603f;
+}
+
+.banner-btn.shop-btn:hover {
+    background-color: #25603f;
+    transform: translateY(-2px);
+    box-shadow: 2px 4px 8px rgba(0,0,0,0.3);
+}
+
+/* See Offers Button */
+.banner-btn.offer-btn {
+    background-color: #ff9800;
+    color: #fff;
+    border: 2px solid #e68900;
+}
+
+.banner-btn.offer-btn:hover {
+    background-color: #e68900;
+    transform: translateY(-2px);
+    box-shadow: 2px 4px 8px rgba(0,0,0,0.3);
+}
+
+/* Uniform card height and flex layout */
+.card {
+  height: 450px; /* Fixed height for all cards */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+/* Uniform image inside cards */
+.card-img-top {
+  width: 100%;
+  height: 200px; /* Fixed image height */
+  object-fit: cover; /* Crop without stretching */
+}
+
+/* Limit description text height */
+.card-text {
+  max-height: 80px; /* Optional: adjust as needed */
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+/* Ensure buttons stay at bottom */
+.card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+

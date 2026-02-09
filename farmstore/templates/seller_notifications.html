@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Seller Notifications</h2>
+<ul>
+  {% for n in notifications %}
+    <li {% if not n.is_read %} style="font-weight: bold;" {% endif %}>
+      {{ n.message }} ({{ n.created_at|date:"Y-m-d H:i" }})
+      <a href="{% url 'mark_notification_read' n.id %}">Mark as read</a>
+    </li>
+  {% empty %}
+    <li>No notifications found.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+  <h2 class="mb-4 text-center">My Profile</h2>
+
+  {% if profile %}
+    <div class="card shadow p-4" style="max-width: 500px; margin: 0 auto;">
+      
+      {% if profile.image %}
+        <div class="text-center mb-3">
+          <img src="{{ profile.image.url }}" alt="Profile Picture" class="rounded-circle" width="150" height="150">
+        </div>
+      {% endif %}
+
+      <p><strong>Farmer Name:</strong> {{ profile.farmer_name }}</p>
+      <p><strong>Farm Name:</strong> {{ profile.farm_name }}</p>
+      <p><strong>Location:</strong> {{ profile.location }}</p>
+      <p><strong>Organic Certified:</strong> {{ profile.organic_certified|yesno:"Yes,No" }}</p>
+
+      <div class="text-center mt-3">
+        <a href="{% url 'edit_profile' profile.id %}" class="btn btn-primary">Edit Profile</a>
+        <a href="{% url 'delete_profile' profile.id %}" class="btn btn-danger">Delete Profile</a>
+      </div>
+    </div>
+
+  {% else %}
+    <div class="text-center">
+      <p>You have not created a profile yet.</p>
+      <a href="{% url 'create_profile' %}" class="btn btn-success">Create Profile</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

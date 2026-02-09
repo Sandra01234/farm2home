@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Enter Payment Details</h2>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <div class="mb-3">
+      <label for="id_card_number" class="form-label">Card Number</label>
+      {{ form.card_number }}
+      {% if form.card_number.errors %}
+        <div class="text-danger">{{ form.card_number.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="mb-3">
+      <label for="id_expiry_date" class="form-label">Expiry Date (MM/YY)</label>
+      {{ form.expiry_date }}
+      {% if form.expiry_date.errors %}
+        <div class="text-danger">{{ form.expiry_date.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="mb-3">
+      <label for="id_cvv" class="form-label">CVV</label>
+      {{ form.cvv }}
+      {% if form.cvv.errors %}
+        <div class="text-danger">{{ form.cvv.errors }}</div>
+      {% endif %}
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit Payment</button>
+  </form>
+</div>
+{% endblock %}

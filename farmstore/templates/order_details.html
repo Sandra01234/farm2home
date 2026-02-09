@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center mb-4">📦 Order Details</h2>
+
+    <div class="card p-4 shadow">
+        <p><strong>Order ID:</strong> {{ order.id }}</p>
+        <p><strong>Order Date:</strong> {{ order.ordered_date }}</p>
+        <p><strong>Delivery Date:</strong> {{ order.delivery_date }}</p>
+        <p><strong>Customer Name:</strong> {{ order.name }}</p>
+        <p><strong>Address:</strong> {{ order.address }}</p>
+        <p><strong>Phone:</strong> {{ order.phone }}</p>
+        <p><strong>Payment Method:</strong> {{ order.payment_method }}</p>
+        <p><strong>Total Price:</strong> ₹{{ order.total_price }}</p>
+        <p><strong>Status:</strong> {{ tracking.status }}</p>
+    </div>
+
+    
+    <div class="mt-4">
+        {% if tracking.status == "Pending" %}
+            <a href="{% url 'cancel_order' order.id %}" class="btn btn-danger">Cancel Order</a>
+        {% elif tracking.status == "Delivered" and not tracking.return_requested_at %}
+            <a href="{% url 'return_order' order.id %}" class="btn btn-warning">Return Order</a>
+        {% endif %}
+    </div>
+
+    <!-- Return Information -->
+    {% if tracking.return_requested_at %}
+        <div class="card mt-4 p-4 shadow">
+            <h4>Return Information</h4>
+            <p><strong>Return Reason:</strong> {{ tracking.return_reason }}</p>
+            <p><strong>Return Requested At:</strong> {{ tracking.return_requested_at|date:"M d, Y H:i" }}</p>
+            <p><strong>Expected Pickup Date:</strong> {{ tracking.expected_pickup_date|default:"Pending" }}</p>
+            <p><strong>Pickup Done At:</strong> {{ tracking.pickup_done_at|default:"Pending" }}</p>
+            <p><strong>Refund Method:</strong> {{ tracking.refund_method|default:"Pending" }}</p>
+            <p><strong>Expected Refund Date:</strong> {{ tracking.expected_refund_date|default:"Pending" }}</p>
+            <p><strong>Refund Done At:</strong> {{ tracking.refund_done_at|default:"Pending" }}</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

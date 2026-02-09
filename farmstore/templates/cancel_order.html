@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-primary">Cancel Order / Refund Request</h2>
+
+    {% if success %}
+        <div class="alert alert-success">
+            {{ success }}
+        </div>
+        <a href="{% url 'my_orders' %}" class="btn btn-primary mt-3">Go Back to My Orders</a>
+    {% else %}
+        {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="">
+            {% csrf_token %}
+
+            <!-- Refund Method -->
+            <div class="mb-4">
+                <label for="refund-method" class="form-label fw-bold">Refund Method</label>
+                <select id="refund-method" name="refund_method" class="form-control" required>
+                    <option value="">-- Select Refund Method --</option>
+                    <option value="Card">Card</option>
+                    <option value="UPI">UPI</option>
+                    <option value="NetBanking">NetBanking</option>
+                    <option value="Wallet">Wallet</option>
+                </select>
+            </div>
+
+            <!-- Card Details -->
+            <div id="card-details" class="p-3 mb-3 border rounded shadow-sm" style="display:none; background-color:#f8f9fa;">
+                <h5 class="text-secondary mb-3">Card Payment</h5>
+                <div class="mb-3">
+                    <label>Card Number</label>
+                    <input type="text" name="card_number" maxlength="16" pattern="\d{16}" placeholder="Enter 16-digit card number" class="form-control">
+                </div>
+                <div class="mb-3 row g-2">
+                    <div class="col">
+                        <label>Expiry Date</label>
+                        <input type="month" name="expiry_date" class="form-control">
+                    </div>
+                    <div class="col">
+                        <label>CVV</label>
+                        <input type="password" name="cvv" maxlength="3" class="form-control">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Net Banking Details -->
+            <div id="netbanking-details" class="p-3 mb-3 border rounded shadow-sm" style="display:none; background-color:#f0f9ff;">
+                <h5 class="text-primary mb-3">Net Banking</h5>
+                <div class="mb-2">
+                    <label>Select Bank</label>
+                    <select class="form-control" id="bank" name="bank">
+                        <option value="">--Choose Bank--</option>
+                        <option value="HDFC">HDFC Bank</option>
+                        <option value="SBI">State Bank of India</option>
+                        <option value="ICICI">ICICI Bank</option>
+                        <option value="AXIS">Axis Bank</option>
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label>Account Number</label>
+                    <input type="text" name="bank_account" maxlength="12" class="form-control" placeholder="Enter account number">
+                </div>
+                <div class="mb-2">
+                    <label>IFSC Code</label>
+                    <input type="text" name="ifsc" maxlength="11" class="form-control" placeholder="Enter IFSC code">
+                </div>
+                <div class="mb-2">
+                    <label>Remark (Optional)</label>
+                    <input type="text" name="netbanking_remark" class="form-control" placeholder="Any note for this payment">
+                </div>
+            </div>
+
+            <!-- UPI Details -->
+            <div id="upi-details" class="p-3 mb-3 border rounded shadow-sm" style="display:none; background-color:#fff3cd;">
+                <h5 class="text-warning mb-3">UPI Payment</h5>
+                <div class="mb-2">
+                    <label>UPI ID</label>
+                    <input type="text" class="form-control" id="upi_id" name="upi_id" placeholder="example@upi">
+                </div>
+                <div class="mb-2">
+                    <label>Transaction ID</label>
+                    <input type="text" name="upi_txn" maxlength="10" class="form-control" placeholder="Enter transaction ID">
+                </div>
+                <div class="mb-2">
+                    <label>Remark (Optional)</label>
+                    <input type="text" name="upi_remark" class="form-control" placeholder="Any note for this payment">
+                </div>
+            </div>
+
+            <!-- Wallet Details -->
+            <div id="wallet-details" class="p-3 mb-3 border rounded shadow-sm" style="display:none; background-color:#e2f7e1;">
+                <h5 class="text-success mb-3">Wallet Payment</h5>
+                <div class="mb-2">
+                    <label>Choose Wallet</label>
+                    <select class="form-control" id="wallet_type" name="wallet_type">
+                        <option value="">--Choose Wallet--</option>
+                        <option value="Paytm">Paytm</option>
+                        <option value="PhonePe">PhonePe</option>
+                        <option value="AmazonPay">Amazon Pay</option>
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label>Wallet Number</label>
+                    <input type="text" name="wallet_number" maxlength="12" class="form-control" placeholder="Enter wallet number">
+                </div>
+                <div class="mb-2">
+                    <label>Remark (Optional)</label>
+                    <input type="text" name="wallet_remark" class="form-control" placeholder="Any note for this payment">
+                </div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn-danger mt-4 w-100">Submit Cancel Request</button>
+        </form>
+    {% endif %}
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const refundSelect = document.getElementById('refund-method');
+    function toggleRefundDetails() {
+        const method = refundSelect.value;
+        document.getElementById('card-details').style.display = "none";
+        document.getElementById('upi-details').style.display = "none";
+        document.getElementById('netbanking-details').style.display = "none";
+        document.getElementById('wallet-details').style.display = "none";
+
+        if (method === "Card") document.getElementById('card-details').style.display = "block";
+        else if (method === "UPI") document.getElementById('upi-details').style.display = "block";
+        else if (method === "NetBanking") document.getElementById('netbanking-details').style.display = "block";
+        else if (method === "Wallet") document.getElementById('wallet-details').style.display = "block";
+    }
+    refundSelect.addEventListener('change', toggleRefundDetails);
+    toggleRefundDetails();
+});
+</script>
+
+{% endblock %}

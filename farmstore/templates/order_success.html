@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="container mt-5 text-center">
+    {% if order %}
+        <h2 class="text-success mb-4">🎉 Order Placed Successfully!</h2>
+        <p><strong>Order ID:</strong> {{ order.id }}</p>
+        <p><strong>Payment Method:</strong> {{ order.payment_method }}</p>
+        <p class="lead">Thank you for Shopping with us! <br>Hope you enjoy your product</p>
+
+        <a href="{% url 'order_details' order.id %}" class="btn btn-info mt-3">
+            View Order Details
+        </a>
+
+        <a href="{% url 'home' %}" class="btn btn-primary mt-3">Continue Shopping</a>
+    {% else %}
+        <p>No recent order found.</p>
+    {% endif %}
+</div>
+{% endblock %}

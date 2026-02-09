@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow p-4 mx-auto" style="max-width: 600px;">
+        <h3 class="text-center text-success mb-4">💸 Add New Offer</h3>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <!-- Product (optional) -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Select Product (optional)</label>
+                {{ form.product }}
+                <small class="form-text text-muted"></small>
+            </div>
+
+            <!-- Offer Title -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Offer Title</label>
+                {{ form.title }}
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Description</label>
+                {{ form.description }}
+            </div>
+
+            <!-- ✅ Manual Price Field -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Offer Price (₹)</label>
+                {{ form.price }}
+                <small class="form-text text-muted"></small>
+            </div>
+
+            <!-- Discount Percentage -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Discount Percentage (%)</label>
+                {{ form.discount_percent }}
+            </div>
+
+            <!-- Valid Until -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Valid Until</label>
+                {{ form.valid_until }}
+            </div>
+
+            <!-- Image -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Upload Offer Image</label>
+                {{ form.image }}
+            </div>
+
+            <!-- Submit -->
+            <div class="text-center">
+                <button type="submit" class="btn btn-success px-4 py-2">✅ Add Offer</button>
+                <a href="{% url 'my_offers' %}" class="btn btn-outline-secondary px-4 py-2">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

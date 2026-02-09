@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #e1f5e5;
+        }
+        .form-container {
+            max-width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Register</h2>
+        {% if form.errors %}
+            <ul style="color: red;">
+                {% for field in form %}
+                    {% for error in field.errors %}
+                         <li>{{ field.label }}: {{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+               {% endfor %}
+            </ul>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.username.label }}<br>
+            {{ form.username }}<br>
+
+            {{ form.email.label }}<br>
+            {{ form.email }}<br>
+
+            {{ form.password1.label }}<br>
+            {{ form.password1 }}<br>
+
+            {{ form.password2.label }}<br>
+            {{ form.password2 }}<br>
+
+            
+            {{ form.address.label }}<br>
+            {{ form.address }}<br>
+
+
+            
+            {{ form.user_type.label }}<br>
+            {{ form.user_type }}<br>
+
+            
+            {{ form.image.label }}<br>
+            {{ form.image }}<br>
+
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p style="text-align:center; margin-top:10px;">
+            Already have an account?
+            <a href="{% url 'login' %}">Login here</a>
+        </p>
+    </div>
+</body>
+</html>

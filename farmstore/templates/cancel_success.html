@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-5 text-center">
+    <h2 class="text-success mb-4">Order Cancelled Successfully</h2>
+    <p>Your refund request has been submitted successfully.</p>
+    {% if order.payment_method != 'COD' %}
+        <p>Refund Method: <strong>{{ order.refund_method }}</strong></p>
+        <p>Your amount will be credited to your account shortly.</p>
+    {% else %}
+        <p>This was a Cash on Delivery order. No refund is needed.</p>
+    {% endif %}
+    <a href="{% url 'order_details' order.id %}" class="btn btn-primary mt-3">Back to Order</a>
+</div>
+
+{% endblock %}

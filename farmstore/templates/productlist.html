@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<h2 class="text-center my-4">All Products</h2>
+<div class="row">
+  {% for product in products %}
+  <div class="col-md-3 mb-4">
+    <div class="card h-100 shadow-sm">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+      {% else %}
+        <img src="{% static 'images/default.jpg' %}" class="card-img-top" alt="No image available">
+      {% endif %}
+
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">{{ product.name }}</h5>
+        <p class="card-text">{{ product.description|truncatewords:20 }}</p>
+        <p><strong>Price:</strong> ₹{{ product.price }}</p>
+        <p><strong>Available:</strong> {{ product.quantity }}</p>
+
+        <div class="mt-auto d-flex gap-2 flex-wrap">
+          <form method="post" action="{% url 'add_to_cart' product.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success btn-sm">Add to Cart</button>
+          </form>
+
+          <form method="post" action="{% url 'buy_now' product.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary btn-sm">Buy Now</button>
+          </form>
+
+          <a href="{% url 'add_review' product.id %}" class="btn btn-warning btn-sm">Review</a>
+        </div>
+
+        <div class="mt-2">
+          {% if product.farmer %}
+            <a href="{% url 'view_profile_by_id' product.farmer.id %}">View Seller Details</a>
+          {% else %}
+            <span>Seller info not available</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-center">No products available.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Your Cart</h2>
+{% if cart_items %}
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Select</th>
+      <th>Product</th>
+      <th>Image</th>
+      <th>Quantity</th>
+      <th>Price each</th>
+      <th>Total</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in cart_items %}
+    <tr>
+      <td>
+
+        <input type="checkbox" name="cart_item_ids" form="place_order_form" value="{{ item.id }}" checked>
+      </td>
+      <td>{{ item.product.name }}</td>
+      <td>
+        {% if item.product.image %}
+          <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" style="width: 80px; height: auto;">
+        {% else %}
+          No image
+        {% endif %}
+      </td>
+      <td>
+
+        <form method="POST" action="{% url 'update_cart_item' item.id %}">
+          {% csrf_token %}
+          <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.product.quantity }}" style="width: 70px;">
+          <button type="submit" class="btn btn-primary btn-sm">Update</button>
+        </form>
+      </td>
+      <td>₹{{ item.product.price }}</td>
+      <td>₹{{ item.total }}</td>
+      <td></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<form method="POST" action="{% url 'place_order' %}" id="place_order_form">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-success">Place Selected Order</button>
+</form>
+
+{% else %}
+<p>Your cart is empty.</p>
+{% endif %}
+
+{% endblock %}

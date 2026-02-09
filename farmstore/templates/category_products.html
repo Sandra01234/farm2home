@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2>{{ category.name }}</h2>  
+  <div class="row">
+    {% for product in products %}
+      <div class="col-md-4 mb-4">
+        <div class="card h-100">
+          {% if product.image %}
+            <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ product.name }}</h5>
+            <p class="card-text">{{ product.description }}</p>
+            <p class="card-text"><strong>₹{{ product.price }}</strong></p>
+
+            {% if product.farmer %}
+              <a href="{% url 'view_profile_by_id' product.farmer.id %}">View Seller Details</a>
+            {% else %}
+              <span>Seller info not available</span>
+            {% endif %}
+
+            <a href="{% url 'add_to_cart' product.id %}" class="btn btn-success">Add to Cart</a>
+            <a href="{% url 'buy_now' product.id %}" class="btn btn-primary">Buy Now</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>No products available in this category.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

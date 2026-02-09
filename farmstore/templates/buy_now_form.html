@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Buy Now - Enter Your Details</h2>
+
+    <form method="POST" action="">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label for="name">Full Name</label>
+            <input type="text" name="name" id="name" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="address">Address</label>
+            <textarea name="address" id="address" class="form-control" required></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label for="phone">Phone Number</label>
+            <input type="tel" name="phone" id="phone" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="payment_method">Payment Method</label>
+            <select name="payment_method" id="payment_method" class="form-select" required>
+                <option value="">Select Payment Method</option>
+                <option value="Cash on Delivery">Cash on Delivery</option>
+                <option value="OnlinePayment">Credit/Debit Card</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Proceed</button>
+    </form>
+</div>
+{% endblock %}

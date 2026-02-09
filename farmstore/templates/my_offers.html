@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-success mb-4">🌾 My Offers</h2>
+
+    {% if offers %}
+        <div class="row">
+            {% for offer in offers %}
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm h-100">
+                        {% if offer.image %}
+                            <img src="{{ offer.image.url }}" class="card-img-top" alt="{{ offer.title }}">
+                        {% else %}
+                            <img src="{% static 'images/default_product.jpg' %}" class="card-img-top" alt="No image">
+                        {% endif %}
+
+                        <div class="card-body">
+                            <h5 class="card-title text-success">{{ offer.title }}</h5>
+                            <p class="card-text">{{ offer.description|truncatewords:20 }}</p>
+
+                            {% if offer.product %}
+                                <p><strong>Product:</strong> {{ offer.product.name }}</p>
+                            {% endif %}
+                            <p><strong>Discount:</strong> {{ offer.discount_percent }}%</p>
+                            <p><strong>Valid Until:</strong> {{ offer.valid_until|date:"d M Y" }}</p>
+
+                            <!-- 🧑‍🌾 Seller details -->
+                            <hr>
+                            <p class="mb-0"><strong>Seller:</strong> {{ offer.farmer.username }}</p>
+                            <p class="text-muted small">Email: {{ offer.farmer.email }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">You haven’t added any offers yet.</div>
+    {% endif %}
+</div>
+{% endblock %}

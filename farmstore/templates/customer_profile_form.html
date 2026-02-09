@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Create Your Customer Profile</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+            <label class="form-label">Profile Picture</label>
+            {{ form.profile_image }}
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            {{ form.full_name }}
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            {{ form.email }}
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Phone Number</label>
+            {{ form.phone }}
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Gender</label>
+            {{ form.gender }}
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Address</label>
+            {{ form.address }}
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Pin Code</label>
+            {{ form.pin_code }}
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">State</label>
+            {{ form.state }}
+        </div>
+        
+        <button type="submit" class="btn btn-success">Save Profile</button>
+    </form>
+</div>
+{% endblock %}
